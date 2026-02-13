@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrito | FireTank</title>
+  <meta name="description" content="Carrito de compra FireTank." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    :root{
+      --white:#ffffff;
+      --mint:#e8eee9;
+      --text:#1f2a2a;
+      --muted:#4f5e5e;
+      --line:rgba(0,0,0,.10);
+      --accent:#d8792f;
+      --accent2:#b85713;
+      --green:#1db954;
+      --shadow: 0 18px 60px rgba(16,22,28,.10);
+      --radius: 22px;
+      --radius2: 28px;
+      --max: 1180px;
+      --pad: 18px;
+      --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--font);color:var(--text);background:var(--white)}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid rgba(0,0,0,.08)}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+    .brand img{height:34px;width:auto;display:block}
+
+    main{padding:26px 0 54px}
+    h1{margin:0;font-size:44px;letter-spacing:-1px}
+    .toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .mutelink{color:var(--muted);font-weight:900;border-bottom:1px dashed rgba(0,0,0,.25)}
+    .layout{display:grid;grid-template-columns: 1fr;gap:26px;margin-top:18px}
+
+    .table{
+      border-top:1px solid rgba(0,0,0,.08);
+      padding-top: 18px;
+    }
+    .headers{
+      display:grid;
+      grid-template-columns: 1.4fr .6fr .6fr;
+      gap: 14px;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 900;
+      padding: 10px 0 12px;
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1.4fr .6fr .6fr;
+      gap: 14px;
+      padding: 18px 0;
+      align-items:start;
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .prod{
+      display:flex;gap:16px;align-items:flex-start;
+    }
+    .thumb{
+      width:86px;height:86px;border-radius:18px;border:1px solid rgba(0,0,0,.10);
+      background:#fff;overflow:hidden;flex:0 0 auto;
+    }
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .pname{font-weight:1000;font-size:18px;margin:0 0 6px}
+    .pprice{color:var(--muted);font-weight:900;margin:0 0 10px}
+    .checks{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+    .checks li{display:flex;gap:8px;align-items:center;color:var(--muted);font-weight:900;font-size:13px}
+    .tick{
+      width:16px;height:16px;border-radius:999px;background:rgba(29,185,84,.14);
+      border:1px solid rgba(29,185,84,.35);
+      display:grid;place-items:center;color:var(--green);font-size:11px;font-weight:1000;
+    }
+    .qtybox{
+      display:inline-flex;align-items:center;gap:0;
+      border:1px solid rgba(0,0,0,.18);
+      border-radius: 10px;
+      overflow:hidden;
+      width: 140px;
+      background:#fff;
+    }
+    .qtybox button{
+      width:44px;height:38px;border:0;background:rgba(0,0,0,.02);
+      cursor:pointer;font-weight:1000;font-size:18px;
+    }
+    .qtybox button:hover{background:rgba(0,0,0,.06)}
+    .qtybox span{width:52px;text-align:center;font-weight:1000}
+    .trash{
+      margin-left:12px;border:0;background:transparent;cursor:pointer;
+      opacity:.65;
+    }
+    .trash:hover{opacity:1}
+    .rightcol{display:grid;gap:14px;align-content:start}
+    .summary{
+      margin-left:auto;
+      max-width: 520px;
+      width: 100%;
+      padding-top: 6px;
+    }
+    .subtotal{
+      display:flex;align-items:baseline;justify-content:flex-end;gap:18px;
+      font-size: 18px; color: var(--muted); font-weight: 900;
+      margin-top: 12px;
+    }
+    .subtotal b{color:var(--text);font-size:22px}
+    .note{
+      text-align:right;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 16px;border-radius: 12px;border:0;cursor:pointer;
+      font-weight:1000;
+    }
+    .btn.checkout{
+      background: linear-gradient(135deg, var(--accent), #f2b27a);
+      color:#1a120c;
+      width: 100%;
+      max-width: 520px;
+      margin-left:auto;
+      margin-top: 14px;
+    }
+    .btn.secondary{
+      background: rgba(0,0,0,.04);
+      border:1px solid rgba(0,0,0,.12);
+      width: 100%;
+      max-width: 520px;
+      margin-left:auto;
+    }
+    .empty{
+      padding: 22px;
+      border:1px solid rgba(0,0,0,.10);
+      border-radius: 18px;
+      background: rgba(0,0,0,.02);
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    @media (min-width: 980px){
+      .layout{grid-template-columns: 1fr .95fr; gap: 34px}
+    }
+    @media (max-width: 520px){
+      h1{font-size: 32px}
+      .headers{display:none}
+      .row{grid-template-columns: 1fr; gap: 14px}
+      .summary{max-width:none}
+      .subtotal, .note{justify-content:flex-start;text-align:left}
+      .btn.checkout, .btn.secondary{max-width:none;margin-left:0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Volver al Home">
+        <img src="assets/firetank-logo.png" alt="FireTank" />
+      </a>
+      <a class="mutelink" href="producto.html">Seguir comprando</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="toprow">
+        <h1>Tu carrito</h1>
+        <a class="mutelink" href="producto.html">Seguir comprando</a>
+      </div>
+
+      <div class="layout">
+        <div class="table" id="tableArea">
+          <div class="headers">
+            <div>Producto</div>
+            <div>Cantidad</div>
+            <div style="text-align:right">Total</div>
+          </div>
+
+          <div id="rowArea"></div>
+        </div>
+
+        <div class="summary">
+          <div class="subtotal">
+            <span>Subtotal</span>
+            <b id="subtotalTxt">$0</b>
+          </div>
+          <div class="note">Impuestos incluidos. Despacho coordinado por WhatsApp.</div>
+
+          <button class="btn checkout" id="checkoutBtn">Finalizar compra</button>
+          <a class="btn secondary" href="producto.html" style="text-decoration:none; text-align:center">Volver a elegir modelo</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const WA_NUMBER = "56976535339";
+      function clpShort(n){ return "$" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+      function openWA(msg){
+        const text = encodeURIComponent(msg);
+        window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+      }
+
+      const rowArea = document.getElementById("rowArea");
+      const subtotalTxt = document.getElementById("subtotalTxt");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+
+      let cart = null;
+      try{ cart = JSON.parse(localStorage.getItem("firetank_cart")||"null"); }catch(e){ cart=null; }
+
+      function render(){
+        rowArea.innerHTML = "";
+        if(!cart){
+          rowArea.innerHTML = '<div class="empty">Tu carrito está vacío. Vuelve a la página de compra para seleccionar un modelo.</div>';
+          subtotalTxt.textContent = "$0";
+          checkoutBtn.disabled = true;
+          checkoutBtn.style.opacity = ".6";
+          checkoutBtn.style.cursor = "not-allowed";
+          return;
+        }
+
+        const total = cart.price * cart.qty;
+
+        rowArea.innerHTML = `
+          <div class="row">
+            <div class="prod">
+              <div class="thumb"><img src="assets/product-thumb.webp" alt="FireTank" /></div>
+              <div>
+                <p class="pname">FireTank – ${cart.variant}</p>
+                <p class="pprice">${clpShort(cart.price)}</p>
+                <ul class="checks">
+                  <li><span class="tick">✓</span> ${cart.variant}</li>
+                  <li><span class="tick">✓</span> ${cart.color}</li>
+                  <li><span class="tick">✓</span> Incluye Coil Kit</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; align-items:center;">
+                <div class="qtybox" aria-label="Cantidad">
+                  <button id="minusBtn" aria-label="Disminuir">–</button>
+                  <span id="qtyTxt">${cart.qty}</span>
+                  <button id="plusBtn" aria-label="Aumentar">+</button>
+                </div>
+                <button class="trash" id="trashBtn" aria-label="Eliminar" title="Eliminar">🗑️</button>
+              </div>
+            </div>
+
+            <div style="text-align:right; font-weight:1000; font-size:18px;">
+              <span id="totalTxt">${clpShort(total)}</span>
+            </div>
+          </div>
+        `;
+
+        subtotalTxt.textContent = clpShort(total);
+
+        document.getElementById("minusBtn").addEventListener("click", ()=>{
+          cart.qty = Math.max(1, (cart.qty||1) - 1);
+          localStorage.setItem("firetank_cart", JSON.stringify(cart));
+          render();
+        });
+        document.getElementById("plusBtn").addEventListener("click", ()=>{
+          cart.qty = (cart.qty||1) + 1;
+          localStorage.setItem("firetank_cart", JSON.stringify(cart));
+          render();
+        });
+        document.getElementById("trashBtn").addEventListener("click", ()=>{
+          localStorage.removeItem("firetank_cart");
+          cart = null;
+          render();
+        });
+
+        checkoutBtn.disabled = false;
+        checkoutBtn.style.opacity = "1";
+        checkoutBtn.style.cursor = "pointer";
+      }
+
+      checkoutBtn.addEventListener("click", ()=>{
+        if(!cart) return;
+        const total = cart.price * cart.qty;
+        const msg =
+          `Hola! Quiero comprar FireTank.%0A%0A` +
+          `Modelo: ${cart.variant}%0A` +
+          `Color: ${cart.color}%0A` +
+          `Incluye: Coil Kit%0A` +
+          `Cantidad: ${cart.qty}%0A` +
+          `Total: ${clpShort(total)} CLP%0A%0A` +
+          `¿Me confirmas stock, despacho y tiempos de entrega?`;
+        openWA(decodeURIComponent(msg));
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "inventario"
+    label: "Inventario (Stock)"
+    files:
+      - name: "stock"
+        label: "Stock FireTank"
+        file: "data/stock.json"
+        fields:
+          - { label: "Stock modelo 1500 mm (500 L)", name: "model_1500", widget: "number", value_type: "int", min: 0 }
+          - { label: "Stock modelo 1800 mm (750 L)", name: "model_1800", widget: "number", value_type: "int", min: 0 }

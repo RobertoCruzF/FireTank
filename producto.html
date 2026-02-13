@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comprar FireTank | Selecciona tu modelo</title>
+  <meta name="description" content="Compra tu FireTank. Elige tamaño (1500 mm o 1800 mm). Un solo color. Agrega al carrito." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    :root{
+      --white:#ffffff;
+      --mint:#e8eee9;
+      --text:#1f2a2a;
+      --muted:#4f5e5e;
+      --line:rgba(0,0,0,.10);
+      --accent:#d8792f;
+      --accent2:#b85713;
+      --green:#1db954;
+      --shadow: 0 18px 60px rgba(16,22,28,.10);
+      --radius: 22px;
+      --radius2: 28px;
+      --max: 1180px;
+      --pad: 18px;
+      --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--font);color:var(--text);background:var(--white)}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid rgba(0,0,0,.08)}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:34px;width:auto;display:block}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.12);
+      background:rgba(0,0,0,.02);cursor:pointer;font-weight:900;
+      transition:transform .12s ease, filter .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:rgba(0,0,0,.18)}
+    .btn.primary{border:0;background:linear-gradient(135deg,var(--accent),#f2b27a);color:#1a120c}
+    .btn.dark{border:0;background:rgba(31,42,42,.92);color:#fff}
+    main{padding:24px 0 44px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items:start;
+    }
+    .gallery{
+      border-radius: var(--radius2);
+      overflow:hidden;
+      background: #fff;
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .gallery-top{position:relative}
+    .gallery-top img{width:100%;height:auto;display:block}
+    .arrow{
+      position:absolute;top:50%;transform:translateY(-50%);
+      width:46px;height:46px;border-radius:999px;border:0;
+      background: rgba(216,121,47,.92);
+      display:grid;place-items:center;color:#fff;cursor:pointer;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    }
+    .arrow.left{left:14px}
+    .arrow.right{right:14px}
+    .thumbs{
+      display:flex;gap:10px;padding:12px;
+      overflow:auto;border-top:1px solid rgba(0,0,0,.06);
+      background: rgba(0,0,0,.01);
+    }
+    .thumb{cursor:pointer;padding:0;background:#fff;
+      width:86px;height:64px;border-radius:14px;border:1px solid rgba(0,0,0,.10);
+      overflow:hidden;flex:0 0 auto;background:#fff;
+      outline: 2px solid transparent;
+    }
+    .thumb.active{outline-color: rgba(216,121,47,.55)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .panel{
+      padding: 8px 2px;
+    }
+    .stars{color:#f6b400;font-size:14px;letter-spacing:2px;margin-bottom:10px}
+    h1{
+      margin:0 0 10px;
+      font-size: 42px;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .sub{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 70ch;
+    }
+    .step{
+      display:flex;gap:10px;align-items:flex-start;
+      margin: 16px 0 12px;
+    }
+    .badge{
+      width:22px;height:22px;border-radius:999px;
+      background:#101616;color:#fff;display:grid;place-items:center;
+      font-weight:1000;font-size:12px;flex:0 0 auto;margin-top:2px;
+    }
+    .step h3{margin:0;font-size:16px;letter-spacing:-.2px}
+    .choice-row{
+      display:grid;grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-top: 10px;
+    }
+    .choice{
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(0,0,0,.12);
+      background: rgba(0,0,0,.01);
+      cursor:pointer;
+      text-align:center;
+      font-weight: 950;
+      transition: border-color .12s ease, background .12s ease, transform .12s ease;
+      position: relative;
+    }
+    .choice:hover{transform:translateY(-1px)}
+    .choice.active{
+      border-color: rgba(216,121,47,.70);
+      background: rgba(216,121,47,.06);
+    }
+    .choice small{display:block;margin-top:4px;color:var(--muted);font-weight:800}
+    .popular{
+      position:absolute; top:-10px; right:12px;
+      padding:5px 7px;border-radius:999px;
+      background: rgba(216,121,47,.12);
+      border: 1px solid rgba(216,121,47,.35);
+      color: var(--accent2);
+      font-size: 10px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .color-row{
+      display:flex;gap:12px;align-items:center; margin-top: 10px;
+    }
+    .swatch{
+      width:46px;height:46px;border-radius:12px;border:1px solid rgba(0,0,0,.12);
+      background: linear-gradient(135deg, #cfd6d3, #8d9491);
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.35);
+    }
+    .color-label{font-weight:900}
+    .pill{
+      margin-left:auto;
+      padding:5px 7px;border-radius:999px;border:1px solid rgba(0,0,0,.12);
+      background: rgba(0,0,0,.02);
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .addon{
+      margin-top: 18px;
+      border:1px solid rgba(0,0,0,.10);
+      border-radius: 18px;
+      padding: 12px;
+      display:flex; gap:12px; align-items:center;
+      background: rgba(0,0,0,.01);
+    }
+    .addon img{width:86px;height:62px;border-radius:14px;border:1px solid rgba(0,0,0,.10);object-fit:cover}
+    .addon b{display:block}
+    .addon p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+    .check{
+      margin-left:auto;
+      width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.14);
+      background:#fff;
+    }
+
+    .cta{
+      margin-top: 16px;
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(29,185,84,.08);
+      border: 1px solid rgba(29,185,84,.20);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .price{font-size:18px;color:var(--muted);font-weight:900}
+    .add{
+      width:100%;
+      margin-top: 14px;
+      padding: 16px 16px;
+      border-radius: 14px;
+      border:0;
+      cursor:pointer;
+      font-weight: 1000;
+      font-size: 16px;
+      background: #31c24b;
+      color:#0b0f14;
+      box-shadow: 0 18px 50px rgba(49,194,75,.25);
+    }
+    .add:hover{filter:brightness(1.02)}
+    .mini{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 980px){
+      .grid{grid-template-columns: 1.05fr .95fr; gap: 34px}
+      main{padding:34px 0 54px}
+    }
+    @media (max-width: 520px){
+      h1{font-size: 28px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Volver al Home">
+        <img src="assets/firetank-logo.png" alt="FireTank" />
+      </a>
+      <div style="display:flex; gap:10px; align-items:center">
+        <a class="btn" href="index.html#modelos">Ver modelos</a>
+        <a class="btn dark" href="index.html">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap grid">
+      <!-- Left: gallery -->
+      <div class="gallery" aria-label="Galería FireTank">
+        <div class="gallery-top">
+          <img id="mainImg" src="assets/product-photo.webp" alt="FireTank al aire libre" />
+          <button class="arrow left" id="prevBtn" aria-label="Anterior" title="Anterior">‹</button>
+          <button class="arrow right" id="nextBtn" aria-label="Siguiente" title="Siguiente">›</button>
+        </div>
+        <div class="thumbs" id="thumbs">
+          <button class="thumb active" data-i="0" aria-label="Ver imagen 1"><img src="assets/product-thumb.webp" alt="Miniatura 1" /></button>
+          <button class="thumb" data-i="1" aria-label="Ver imagen 2"><img src="assets/product-thumb-2.webp" alt="Miniatura 2" /></button>
+        </div>
+      </div>
+
+      <!-- Right: details -->
+      <div class="panel">
+        <div class="stars">★★★★★</div>
+        <h1>TINAS PARA EL EXTERIOR. SOLO AGREGA LEÑA, AGUA Y FUEGO</h1>
+        <p class="sub">
+          Reconecta bajo las estrellas con tu FireTank. Ideal para un baño en pareja o para compartir un atardecer
+          lento junto al fuego, con agua tibia y nada más.
+        </p>
+
+        <div class="step">
+          <div class="badge">1</div>
+          <div style="width:100%">
+            <h3>Selecciona tamaño:</h3>
+            <div class="choice-row" role="group" aria-label="Tamaño">
+              <button class="choice" id="size1800" type="button">
+                <span class="popular">Más popular</span>
+                FireTank 1800 mm<br/><small>750 L</small>
+              </button>
+              <button class="choice" id="size1500" type="button">
+                FireTank 1500 mm<br/><small>500 L</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">2</div>
+          <div style="width:100%">
+            <h3>Color:</h3>
+            <div class="color-row">
+              <div class="swatch" aria-hidden="true"></div>
+              <div class="color-label">Galvanizado gris</div>
+              <div class="pill">Color único</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="addon" aria-label="Incluye Coil Kit">
+          <img src="assets/product-thumb.webp" alt="Coil kit" />
+          <div>
+            <b>Incluye Fire Coil Kit</b>
+            <p>Conexiones rápidas + soportes. Listo para instalar y usar.</p>
+          </div>
+          <div class="check" aria-hidden="true"></div>
+        </div>
+
+        <div class="cta">
+          <div class="price">Precio: <span id="priceTxt">$990.000 CLP</span></div>
+          <div class="pill" id="stockPill">Stock: —</div>
+          <div style="color:var(--muted);font-weight:900;font-size:12px">Impuestos incluidos</div>
+        </div>
+
+        <button class="add" id="addBtn">Agregar al carrito — <span id="btnPrice">$990.000</span></button>
+        <div class="mini">Despacho coordinado por WhatsApp. Tiempo de entrega según stock.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const IMAGES = [
+        'assets/product-photo.webp',
+        'assets/product-photo-2.webp'
+      ];
+      let imgIndex = 0;
+      const mainImg = document.getElementById('mainImg');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const thumbBtns = document.querySelectorAll('#thumbs .thumb');
+
+      function setImage(i){
+        imgIndex = (i + IMAGES.length) % IMAGES.length;
+        if(mainImg) mainImg.src = IMAGES[imgIndex];
+        thumbBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.i)===imgIndex));
+      }
+      if(prevBtn) prevBtn.addEventListener('click', ()=> setImage(imgIndex-1));
+      if(nextBtn) nextBtn.addEventListener('click', ()=> setImage(imgIndex+1));
+      thumbBtns.forEach(b => b.addEventListener('click', ()=> setImage(Number(b.dataset.i))));
+
+      setImage(0);
+
+      const PRICES = {
+        "1500": 799000,
+        "1800": 990000
+      };
+      const LABELS = {
+        "1500": "FireTank 1500 mm (500 L)",
+        "1800": "FireTank 1800 mm (750 L)"
+      };
+
+      function clp(n){
+        return "$" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " CLP";
+      }
+      function clpShort(n){
+        return "$" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      const q = new URLSearchParams(location.search);
+      let size = q.get("size") === "1500" ? "1500" : "1800";
+
+      const size1500 = document.getElementById("size1500");
+      const size1800 = document.getElementById("size1800");
+      const priceTxt = document.getElementById("priceTxt");
+      const btnPrice = document.getElementById("btnPrice");
+      const addBtn = document.getElementById("addBtn");
+      const addBtnBase = addBtn ? addBtn.innerHTML : "";
+
+      function render(){
+        size1500.classList.toggle("active", size==="1500");
+        size1800.classList.toggle("active", size==="1800");
+        priceTxt.textContent = clp(PRICES[size]);
+        btnPrice.textContent = clpShort(PRICES[size]);
+        addBtn.setAttribute("aria-label", "Agregar al carrito " + LABELS[size]);
+      }
+
+      
+      // Stock dinámico (lee data/stock.json)
+      const stockPill = document.getElementById("stockPill");
+      let STOCK = {model_1500: null, model_1800: null};
+
+      function setStockUI(){
+        const stockNum = (size==="1500") ? STOCK.model_1500 : STOCK.model_1800;
+        if(stockPill){
+          stockPill.textContent = "Stock: " + (typeof stockNum === "number" ? stockNum : "—");
+        }
+        const out = (typeof stockNum === "number" && stockNum <= 0);
+        if(!addBtn) return;
+        addBtn.disabled = out;
+        addBtn.style.opacity = out ? ".55" : "1";
+        addBtn.style.cursor = out ? "not-allowed" : "pointer";
+        if(out){
+          addBtn.textContent = "Sin stock por ahora";
+        }else{
+          addBtn.innerHTML = addBtnBase;
+        }
+      }
+
+      fetch("data/stock.json", {cache:"no-store"})
+        .then(r => r.ok ? r.json() : null)
+        .then(s => { if(!s) return; STOCK = s; setStockUI(); })
+        .catch(()=>{});
+
+      size1500.addEventListener("click", ()=>{ size="1500"; render(); });
+      size1800.addEventListener("click", ()=>{ size="1800"; render(); });
+
+      addBtn.addEventListener("click", ()=>{
+        if(addBtn && addBtn.disabled) return;
+        const cart = {
+          sku: "FIRETANK-"+size,
+          name: "FireTank",
+          variant: LABELS[size],
+          size_mm: size,
+          color: "Galvanizado gris",
+          price: PRICES[size],
+          qty: 1,
+          includes: ["Fire Coil Kit"]
+        };
+        localStorage.setItem("firetank_cart", JSON.stringify(cart));
+        window.location.href = "carrito.html";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
